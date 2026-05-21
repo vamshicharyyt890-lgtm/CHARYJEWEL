@@ -1,77 +1,52 @@
-
 {
   "placeholderImages": [
     {
       "id": "hero-main",
-      "description": "Luxury diamond necklace on a dark velvet background",
-      "imageUrl": "https://picsum.photos/seed/12/1920/1080",
-      "imageHint": "diamond necklace"
+      "description": "Exquisite bridal jewelry on a silk backdrop",
+      "imageUrl": "https://picsum.photos/seed/indianhero/1920/1080",
+      "imageHint": "indian jewelry bridal"
     },
     {
       "id": "ring-1",
-      "description": "Gold diamond solitaire ring - Front",
-      "imageUrl": "https://picsum.photos/seed/23/800/800",
-      "imageHint": "diamond ring"
-    },
-    {
-      "id": "ring-1-alt1",
-      "description": "Gold diamond solitaire ring - Side",
-      "imageUrl": "https://picsum.photos/seed/231/800/800",
-      "imageHint": "ring side"
-    },
-    {
-      "id": "ring-1-alt2",
-      "description": "Gold diamond solitaire ring - On Hand",
-      "imageUrl": "https://picsum.photos/seed/232/800/800",
-      "imageHint": "ring hand"
+      "description": "Royal Kundan solitaire ring with red enamel",
+      "imageUrl": "https://picsum.photos/seed/kundanring/600/600",
+      "imageHint": "kundan ring"
     },
     {
       "id": "necklace-1",
-      "description": "Premium emerald pendant necklace",
-      "imageUrl": "https://picsum.photos/seed/34/800/1000",
-      "imageHint": "emerald necklace"
-    },
-    {
-      "id": "necklace-1-alt1",
-      "description": "Premium emerald pendant necklace - Detail",
-      "imageUrl": "https://picsum.photos/seed/341/800/1000",
-      "imageHint": "emerald detail"
+      "description": "Temple style gold choker with ruby drops",
+      "imageUrl": "https://picsum.photos/seed/templechoker/600/800",
+      "imageHint": "temple necklace"
     },
     {
       "id": "bracelet-1",
-      "description": "Architectural gold cuff bracelet",
-      "imageUrl": "https://picsum.photos/seed/45/800/800",
-      "imageHint": "gold bracelet"
-    },
-    {
-      "id": "bracelet-2",
-      "description": "22K gold chain bracelet 20g",
-      "imageUrl": "https://picsum.photos/seed/101/800/800",
-      "imageHint": "gold chain"
+      "description": "Traditional gold filigree bangles",
+      "imageUrl": "https://picsum.photos/seed/indianbangle/800/600",
+      "imageHint": "gold bangles"
     },
     {
       "id": "earrings-1",
-      "description": "Sapphire drop earrings",
-      "imageUrl": "https://picsum.photos/seed/56/800/800",
-      "imageHint": "sapphire earrings"
+      "description": "Polki Jhumkas with pearl tassels",
+      "imageUrl": "https://picsum.photos/seed/polkijhumka/600/600",
+      "imageHint": "jhumka earrings"
     },
     {
       "id": "ring-2",
-      "description": "Vintage rose gold band",
-      "imageUrl": "https://picsum.photos/seed/67/800/800",
-      "imageHint": "rose gold ring"
+      "description": "Vintage Meenakari wedding band",
+      "imageUrl": "https://picsum.photos/seed/meenakari/600/600",
+      "imageHint": "meenakari ring"
     },
     {
       "id": "lookbook-1",
-      "description": "Artistic shot of jewelry craftsmanship",
-      "imageUrl": "https://picsum.photos/seed/78/1200/1600",
-      "imageHint": "jewelry craft"
+      "description": "Artisans crafting gold filigree",
+      "imageUrl": "https://picsum.photos/seed/craftsman/1200/1600",
+      "imageHint": "jewelry artisan"
     },
     {
       "id": "lookbook-2",
-      "description": "Model wearing high-end bridal collection",
-      "imageUrl": "https://picsum.photos/seed/89/1200/1600",
-      "imageHint": "bridal jewelry"
+      "description": "Model in traditional Indian bridal attire",
+      "imageUrl": "https://picsum.photos/seed/indianbride/1200/1600",
+      "imageHint": "indian bride jewelry"
     }
   ]
 }

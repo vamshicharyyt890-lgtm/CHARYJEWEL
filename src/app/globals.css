@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 215 25% 15%;
-    --card: 0 0% 99%;
-    --card-foreground: 215 25% 15%;
+    --background: 40 30% 98%;
+    --foreground: 20 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 20% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
-    --primary: 36 30% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 15% 96%;
-    --secondary-foreground: 215 25% 20%;
-    --muted: 215 15% 96%;
-    --muted-foreground: 215 10% 45%;
-    --accent: 36 30% 45%;
-    --accent-foreground: 0 0% 100%;
+    --popover-foreground: 20 20% 12%;
+    --primary: 36 60% 45%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 0 50% 25%;
+    --secondary-foreground: 40 30% 98%;
+    --muted: 40 10% 90%;
+    --muted-foreground: 20 10% 40%;
+    --accent: 36 60% 45%;
+    --accent-foreground: 40 30% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 215 15% 92%;
-    --input: 215 15% 92%;
-    --ring: 36 30% 45%;
-    --radius: 0.75rem;
+    --border: 36 20% 85%;
+    --input: 36 20% 85%;
+    --ring: 36 60% 45%;
+    --radius: 0rem;
   }
 }
 
@@ -32,36 +32,43 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body tracking-tight;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-medium;
+    @apply font-headline font-medium tracking-tight;
   }
-}
-
-.luxury-gradient {
-  background: linear-gradient(135deg, #e5e7eb 0%, #f9fafb 100%);
 }
 
 .gold-text {
   @apply text-primary;
-  background: linear-gradient(to right, #8b6e3f, #c5a676, #8b6e3f);
+  background: linear-gradient(to right, #b8860b, #daa520, #b8860b);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.indian-border {
+  position: relative;
+}
+
+.indian-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, hsl(var(--primary)), transparent);
+}
+
 .glass-card {
-  @apply bg-white/70 backdrop-blur-lg border border-gray-200/50 shadow-sm;
+  @apply bg-white/40 backdrop-blur-md border border-primary/10 shadow-sm;
 }
 
-/* Custom transitions for product cards */
-.product-card-zoom img {
-  @apply transition-transform duration-1000 ease-out;
-}
-.product-card-zoom:hover img {
-  @apply scale-105;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.smooth-shadow {
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+.animate-fade-up {
+  animation: fade-up 1s ease-out forwards;
 }
