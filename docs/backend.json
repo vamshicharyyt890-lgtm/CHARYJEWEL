@@ -1,0 +1,37 @@
+
+{
+  "entities": {
+    "Product": {
+      "title": "Jewelry Product",
+      "description": "A luxury jewelry piece in the catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the jewelry piece." },
+        "category": { "type": "string", "enum": ["Rings", "Necklaces", "Bracelets", "Earrings"], "description": "The category of jewelry." },
+        "price": { "type": "number", "description": "Price in USD." },
+        "metal": { "type": "string", "description": "Type of metal (e.g., 18K Yellow Gold)." },
+        "weight": { "type": "string", "description": "Weight of the piece (e.g., 4.5g)." },
+        "stone": { "type": "string", "description": "Main gemstone details." },
+        "description": { "type": "string", "description": "Full storytelling description." },
+        "shortDesc": { "type": "string", "description": "Short catchphrase for the listing." },
+        "mainImageUrl": { "type": "string", "description": "URL to the primary image." },
+        "additionalImages": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "URLs to secondary images."
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "mainImageUrl"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all luxury jewelry products."
+    }
+  }
+}
