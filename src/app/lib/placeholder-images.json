@@ -44,6 +44,12 @@
       "imageHint": "gold bracelet"
     },
     {
+      "id": "bracelet-2",
+      "description": "22K gold chain bracelet 20g",
+      "imageUrl": "https://picsum.photos/seed/101/800/800",
+      "imageHint": "gold chain"
+    },
+    {
       "id": "earrings-1",
       "description": "Sapphire drop earrings",
       "imageUrl": "https://picsum.photos/seed/56/800/800",

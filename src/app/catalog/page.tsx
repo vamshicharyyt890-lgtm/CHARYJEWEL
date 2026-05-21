@@ -4,11 +4,10 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Search, Filter, SlidersHorizontal, ChevronRight, ShoppingBag } from 'lucide-react';
+import { Search, SlidersHorizontal, ChevronRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -65,6 +64,19 @@ export const PRODUCTS = [
     shortDesc: 'Solid 22K Gold Statement Cuff'
   },
   { 
+    id: 6, 
+    name: '22K Sovereign Chain Bracelet', 
+    category: 'Bracelets', 
+    price: 3800, 
+    metal: '22K Yellow Gold', 
+    weight: '20g', 
+    stone: 'None', 
+    mainImage: PlaceHolderImages.find(img => img.id === 'bracelet-2'),
+    images: [PlaceHolderImages.find(img => img.id === 'bracelet-2')],
+    description: 'A substantial 22-karat yellow gold chain bracelet, weighing a solid 20 grams. This piece features a refined interlocking link design that balances traditional weight with contemporary fluidity.',
+    shortDesc: 'Solid 22K Gold 20g Chain Bracelet'
+  },
+  { 
     id: 4, 
     name: 'Stellar Sapphire Drops', 
     category: 'Earrings', 
@@ -100,12 +112,11 @@ export default function CatalogPage() {
 
   const filteredProducts = PRODUCTS.filter(p => 
     (activeCategory === 'All' || p.category === activeCategory) &&
-    (p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.stone.toLowerCase().includes(searchQuery.toLowerCase()))
+    (p.name.toLowerCase().includes(searchQuery.toLowerCase()) || (p.stone && p.stone.toLowerCase().includes(searchQuery.toLowerCase())))
   );
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 space-y-12">
-      {/* Header & Controls */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
         <div className="space-y-4">
           <nav className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
@@ -142,7 +153,6 @@ export default function CatalogPage() {
         </div>
       </div>
 
-      {/* Filter Chips */}
       <div className="flex gap-4 overflow-x-auto pb-4 no-scrollbar border-b border-border/50">
         {categories.map((cat) => (
           <button
@@ -160,7 +170,6 @@ export default function CatalogPage() {
         ))}
       </div>
 
-      {/* Product Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
         {filteredProducts.map((product) => (
           <Link 
