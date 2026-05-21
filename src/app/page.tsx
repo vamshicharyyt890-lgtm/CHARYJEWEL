@@ -16,14 +16,16 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[90vh] flex items-center overflow-hidden bg-white">
         <div className="absolute inset-0 z-0">
-          <Image
-            src={heroImg?.imageUrl || ''}
-            alt="Luxury Jewelry Hero"
-            fill
-            className="object-cover opacity-10 scale-100 grayscale-[20%]"
-            priority
-            data-ai-hint="jewelry hero"
-          />
+          {heroImg?.imageUrl && (
+            <Image
+              src={heroImg.imageUrl}
+              alt="Luxury Jewelry Hero"
+              fill
+              className="object-cover opacity-10 scale-100 grayscale-[20%]"
+              priority
+              data-ai-hint="jewelry hero"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
         </div>
 
@@ -69,12 +71,14 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto md:h-[650px]">
           <div className="md:col-span-7 relative group overflow-hidden rounded-lg bg-slate-50 border border-border">
-            <Image 
-              src={featured[0].image?.imageUrl || ''} 
-              alt={featured[0].name} 
-              fill 
-              className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
-            />
+            {featured[0].image?.imageUrl && (
+              <Image 
+                src={featured[0].image.imageUrl} 
+                alt={featured[0].name} 
+                fill 
+                className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="absolute bottom-10 left-10 space-y-3">
               <span className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">{featured[0].category}</span>
@@ -84,12 +88,14 @@ export default function Home() {
           <div className="md:col-span-5 grid grid-rows-2 gap-8">
             {featured.slice(1).map((item, idx) => (
               <div key={idx} className="relative group overflow-hidden rounded-lg bg-slate-50 border border-border">
-                <Image 
-                  src={item.image?.imageUrl || ''} 
-                  alt={item.name} 
-                  fill 
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
-                />
+                {item.image?.imageUrl && (
+                  <Image 
+                    src={item.image.imageUrl} 
+                    alt={item.name} 
+                    fill 
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
+                  />
+                )}
                 <div className="absolute bottom-8 left-8">
                   <span className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">{item.category}</span>
                   <h3 className="font-headline text-2xl mt-1">{item.name}</h3>

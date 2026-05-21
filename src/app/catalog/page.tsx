@@ -1,13 +1,14 @@
-
 "use client";
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Search, Filter, SlidersHorizontal, ChevronRight, MessageCircle } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -97,12 +98,14 @@ export default function CatalogPage() {
         {filteredProducts.map((product) => (
           <div key={product.id} className="group relative flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="relative aspect-[4/5] overflow-hidden border border-white/5 product-card-zoom bg-card">
-              <Image 
-                src={product.image?.imageUrl || ''} 
-                alt={product.name} 
-                fill 
-                className="object-cover"
-              />
+              {product.image?.imageUrl && (
+                <Image 
+                  src={product.image.imageUrl} 
+                  alt={product.name} 
+                  fill 
+                  className="object-cover"
+                />
+              )}
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500" />
               <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
                 <Badge className="bg-primary text-primary-foreground uppercase tracking-widest text-[8px]">New Arrival</Badge>
@@ -151,5 +154,3 @@ export default function CatalogPage() {
     </div>
   );
 }
-
-import Link from 'next/link';

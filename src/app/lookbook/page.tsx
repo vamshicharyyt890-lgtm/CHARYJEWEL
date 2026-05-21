@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -45,12 +44,14 @@ export default function LookbookPage() {
       <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 bg-card border border-white/5 shadow-2xl overflow-hidden min-h-[700px]">
         {/* Visual Side (Book Cover) */}
         <div className="relative h-[400px] lg:h-auto overflow-hidden group">
-          <Image 
-            src={pages[currentPage].image?.imageUrl || ''} 
-            alt="Lookbook Image" 
-            fill 
-            className="object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-110"
-          />
+          {pages[currentPage].image?.imageUrl && (
+            <Image 
+              src={pages[currentPage].image.imageUrl} 
+              alt="Lookbook Image" 
+              fill 
+              className="object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-110"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent lg:hidden" />
           
           <div className="absolute top-8 left-8 flex items-center gap-3 text-white/50 text-[10px] uppercase tracking-[0.3em]">
