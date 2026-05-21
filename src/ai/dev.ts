@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generate-negotiation-message.ts';
+import '@/ai/flows/summarize-bespoke-design-request.ts';
