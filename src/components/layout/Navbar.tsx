@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -28,7 +27,7 @@ export function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 px-6 md:px-12",
-      isScrolled ? "bg-background/80 backdrop-blur-md py-4 border-b border-white/5" : "bg-transparent"
+      isScrolled ? "bg-white/90 backdrop-blur-md py-4 border-b border-gray-100 shadow-sm" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Mobile Menu Trigger */}
@@ -40,7 +39,7 @@ export function Navbar() {
         </button>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex gap-8 uppercase tracking-[0.2em] text-[10px] font-semibold">
+        <div className="hidden md:flex gap-10 uppercase tracking-[0.2em] text-[10px] font-bold">
           {navLinks.slice(0, 2).map((link) => (
             <Link key={link.name} href={link.href} className="hover:text-primary transition-colors">
               {link.name}
@@ -50,38 +49,38 @@ export function Navbar() {
 
         {/* Brand */}
         <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
-          <span className="font-headline text-2xl md:text-3xl tracking-[0.3em] gold-text">CHARY</span>
-          <span className="text-[8px] md:text-[10px] tracking-[0.6em] text-muted-foreground uppercase mt-[-4px]">Jewellers</span>
+          <span className="font-headline text-2xl md:text-3xl tracking-[0.3em] text-foreground">CHARY</span>
+          <span className="text-[8px] md:text-[9px] tracking-[0.5em] text-muted-foreground uppercase mt-[-2px] font-medium">Jewellers</span>
         </Link>
 
         {/* Desktop Nav Right */}
-        <div className="hidden md:flex items-center gap-8 uppercase tracking-[0.2em] text-[10px] font-semibold">
+        <div className="hidden md:flex items-center gap-10 uppercase tracking-[0.2em] text-[10px] font-bold">
           {navLinks.slice(2).map((link) => (
             <Link key={link.name} href={link.href} className="hover:text-primary transition-colors">
               {link.name}
             </Link>
           ))}
-          <div className="flex items-center gap-4 ml-4">
-            <Search size={18} className="text-primary cursor-pointer hover:opacity-70" />
-            <ShoppingBag size={18} className="text-primary cursor-pointer hover:opacity-70" />
+          <div className="flex items-center gap-5 ml-4">
+            <Search size={16} className="text-foreground/70 cursor-pointer hover:text-primary transition-colors" />
+            <ShoppingBag size={16} className="text-foreground/70 cursor-pointer hover:text-primary transition-colors" />
           </div>
         </div>
 
         {/* Mobile Nav Right */}
         <div className="md:hidden flex items-center gap-4">
-          <ShoppingBag size={20} className="text-primary" />
+          <ShoppingBag size={20} className="text-foreground" />
         </div>
       </div>
 
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[72px] bg-background z-40 p-8 flex flex-col gap-6 uppercase tracking-widest text-lg animate-in fade-in slide-in-from-top-4">
+        <div className="md:hidden fixed inset-0 top-[72px] bg-white z-40 p-8 flex flex-col gap-8 uppercase tracking-widest text-sm font-bold animate-in fade-in slide-in-from-top-4">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
               href={link.href} 
               onClick={() => setIsMenuOpen(false)}
-              className="border-b border-border pb-4 hover:text-primary transition-colors"
+              className="border-b border-gray-100 pb-4 hover:text-primary transition-colors"
             >
               {link.name}
             </Link>
