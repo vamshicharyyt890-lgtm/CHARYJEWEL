@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Search, SlidersHorizontal, ChevronRight, Loader2 } from 'lucide-react';
-import { useCollection } from '@/firebase';
+import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,9 +21,13 @@ export default function CatalogPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [sortOrder, setSortOrder] = useState<'newest' | 'priceLow' | 'priceHigh'>('newest');
 
-  const { data: dbProducts, loading } = useCollection(
-    query(collection(require('@/firebase').getFirestore(), 'products'), orderBy('createdAt', 'desc'))
-  );
+  const db = useFirestore();
+  const productsQuery = useMemo(() => {
+    if (!db) return null;
+    return query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+  }, [db]);
+
+  const { data: dbProducts, loading } = useCollection(productsQuery);
 
   const categories = ['All', 'Rings', 'Necklaces', 'Bracelets', 'Earrings'];
 

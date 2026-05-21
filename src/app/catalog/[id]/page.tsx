@@ -1,21 +1,35 @@
-
 "use client";
 
-import { use, useState } from 'react';
+import { use, useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight, ShieldCheck, Truck, RotateCcw, Star, Share2, Heart, Info, Diamond, Award } from 'lucide-react';
+import { ChevronRight, ShieldCheck, Truck, RotateCcw, Star, Share2, Heart, Info, Diamond, Award, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { WhatsAppNegotiationButton } from '@/components/negotiation/WhatsAppNegotiationButton';
-import { PRODUCTS } from '../page';
 import { cn } from '@/lib/utils';
+import { useDoc, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const product = PRODUCTS.find(p => p.id === parseInt(id));
+  const db = useFirestore();
+  const productRef = useMemo(() => {
+    if (!db || !id) return null;
+    return doc(db, 'products', id);
+  }, [db, id]);
+
+  const { data: product, loading } = useDoc(productRef);
   const [activeImg, setActiveImg] = useState(0);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="animate-spin text-primary" size={32} />
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -27,6 +41,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       </div>
     );
   }
+
+  const allImages = [product.mainImageUrl, ...(product.additionalImages || [])].filter(Boolean);
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
@@ -40,11 +56,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
-        {/* Left: Gallery (Amazon Style) */}
+        {/* Left: Gallery */}
         <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-6">
           {/* Thumbnails */}
           <div className="flex md:flex-col gap-4 overflow-x-auto md:overflow-visible no-scrollbar shrink-0">
-            {product.images.map((img, idx) => (
+            {allImages.map((img, idx) => (
               <button
                 key={idx}
                 onClick={() => setActiveImg(idx)}
@@ -53,8 +69,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                   activeImg === idx ? "border-primary" : "border-border hover:border-primary/50"
                 )}
               >
-                {img?.imageUrl && (
-                  <Image src={img.imageUrl} alt={`Thumbnail ${idx}`} fill className="object-cover" />
+                {img && (
+                  <Image src={img} alt={`Thumbnail ${idx}`} fill className="object-cover" />
                 )}
               </button>
             ))}
@@ -62,9 +78,9 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
           {/* Main Display */}
           <div className="relative aspect-[4/5] w-full bg-slate-50 border border-border/50 overflow-hidden">
-            {product.images[activeImg]?.imageUrl && (
+            {allImages[activeImg] && (
               <Image 
-                src={product.images[activeImg].imageUrl} 
+                src={allImages[activeImg]} 
                 alt={product.name} 
                 fill 
                 className="object-cover animate-in fade-in duration-500"
@@ -136,7 +152,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      {/* Detailed Section: Amazon-like Tabs */}
+      {/* Detailed Section: Tabs */}
       <div className="mt-32 max-w-4xl">
         <Tabs defaultValue="details" className="w-full">
           <TabsList className="w-full justify-start bg-transparent border-b border-border h-14 rounded-none p-0 gap-12">
@@ -151,23 +167,20 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               <p className="text-muted-foreground text-lg font-light leading-relaxed">
                 {product.description} 
               </p>
-              <p className="text-muted-foreground text-lg font-light leading-relaxed mt-4">
-                Designed in our London studio, this piece represents the pinnacle of CHARY JEWELLERS' architectural philosophy. Each curve is calculated to capture maximum light, while the internal finishing ensures a seamless, comfortable fit for daily elegance.
-              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div className="p-8 bg-slate-50 border border-border flex items-start gap-6">
                 <Diamond className="text-primary shrink-0" size={24} strokeWidth={1} />
                 <div className="space-y-2">
                   <h4 className="font-headline text-xl">The Gemstone</h4>
-                  <p className="text-sm text-muted-foreground font-light">Sourced from our private reserve, every stone is GIA certified and ethically mined.</p>
+                  <p className="text-sm text-muted-foreground font-light">Sourced from our private reserve, every stone is certified and ethically mined.</p>
                 </div>
               </div>
               <div className="p-8 bg-slate-50 border border-border flex items-start gap-6">
                 <Award className="text-primary shrink-0" size={24} strokeWidth={1} />
                 <div className="space-y-2">
                   <h4 className="font-headline text-xl">Craftsmanship</h4>
-                  <p className="text-sm text-muted-foreground font-light">Over 80 hours of manual labor by our master artisan {product.metal === 'Platinum' ? 'team' : 'smith'}.</p>
+                  <p className="text-sm text-muted-foreground font-light">Over 80 hours of manual labor by our master artisan smiths.</p>
                 </div>
               </div>
             </div>
@@ -179,7 +192,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <tbody>
                   <tr className="border-b border-border">
                     <th className="p-6 text-[10px] uppercase tracking-widest font-bold bg-slate-50 w-1/3">Reference Number</th>
-                    <td className="p-6 text-sm font-light text-muted-foreground font-mono">CH-{product.id}0092-B</td>
+                    <td className="p-6 text-sm font-light text-muted-foreground font-mono">CH-VLT-{id.slice(0,4)}</td>
                   </tr>
                   <tr className="border-b border-border">
                     <th className="p-6 text-[10px] uppercase tracking-widest font-bold bg-slate-50">Base Metal</th>
@@ -193,10 +206,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                     <th className="p-6 text-[10px] uppercase tracking-widest font-bold bg-slate-50">Primary Gemstone</th>
                     <td className="p-6 text-sm font-light text-muted-foreground">{product.stone}</td>
                   </tr>
-                  <tr className="border-b border-border">
-                    <th className="p-6 text-[10px] uppercase tracking-widest font-bold bg-slate-50">Certification</th>
-                    <td className="p-6 text-sm font-light text-muted-foreground">GIA / IGI Dual Certified</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
@@ -208,11 +217,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               <p className="text-muted-foreground text-lg font-light leading-relaxed">
                 We recommend professional cleaning every six months. For home care, use warm water and a soft-bristled brush. Avoid contact with harsh chemicals or abrasive surfaces.
               </p>
-              <div className="pt-6">
-                <Button variant="link" className="p-0 text-primary uppercase tracking-widest text-[10px] font-bold flex items-center gap-2">
-                  <Info size={14} /> Download Sizing Guide (PDF)
-                </Button>
-              </div>
             </div>
           </TabsContent>
         </Tabs>
